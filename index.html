@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171817">
+  <meta name="theme-color" content="#000000">
   <title>IKARO | Gestión de locales</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <main id="app" class="app-shell">
     <section id="loginView" class="login-screen">
       <div class="login-card">
-        <div class="brand brand-login"><span class="brand-mark">I</span><span>IKARO</span></div>
+        <div class="brand brand-login"><img class="brand-logo" src="assets/ikaro-logo-black.png" alt="IKARO"></div>
         <p class="eyebrow">GESTIÓN DE LOCALES</p>
         <h1>Bienvenido</h1>
         <p class="muted">Inicia sesión para continuar con tu local.</p>
@@ -32,11 +33,11 @@
         </form>
         <p class="login-foot">Panel de administración · IKARO</p>
       </div>
-      <div class="login-art" aria-hidden="true"><span class="art-word">IKARO</span><span class="art-caption">ESTILO QUE<br>SE SIENTE.</span></div>
+      <div class="login-art" aria-hidden="true"><img class="art-logo" src="assets/ikaro-logo-white.png" alt=""><span class="art-caption">SER SIMPLE,<br>ES SER DISTINTO.</span></div>
     </section>
 
     <section id="storeView" class="store-screen hidden">
-      <header class="simple-header"><div class="brand"><span class="brand-mark">I</span><span>IKARO</span></div><button class="text-button" data-action="logout">Cerrar sesión</button></header>
+      <header class="simple-header"><div class="brand"><img class="brand-logo" src="assets/ikaro-logo-black.png" alt="IKARO"></div><button class="text-button" data-action="logout">Cerrar sesión</button></header>
       <div class="store-content"><p class="eyebrow">ADMINISTRACIÓN</p><h1>Elegí tu local</h1><p class="muted">Seleccioná dónde vas a trabajar hoy.</p>
         <div class="store-options">
           <button class="store-card" data-store="1"><span class="store-number">LOCAL 01</span><strong>IKARO 1</strong><span>Saavedra 716</span><span class="store-arrow">↗</span></button>
@@ -47,7 +48,7 @@
 
     <section id="dashboardView" class="dashboard hidden">
       <aside class="sidebar">
-        <a class="brand side-brand" href="#inicio" aria-label="IKARO inicio"><span class="brand-mark">I</span><span>IKARO</span></a>
+        <a class="brand side-brand" href="#inicio" aria-label="IKARO inicio"><img class="brand-logo" src="assets/ikaro-logo-white.png" alt="IKARO"></a>
         <div class="side-store"><span class="status-dot"></span><span id="sideStoreName">LOCAL IKARO 1</span><button class="switch-store" data-action="switch-store" title="Cambiar local" aria-label="Cambiar local">⌄</button><small id="sideStoreAddress">Saavedra 716</small></div>
         <p class="nav-label">MENÚ PRINCIPAL</p>
         <nav class="navigation" aria-label="Menú principal">
