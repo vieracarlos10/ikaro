@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171817">
+  <title>IKARO | Gestión de locales</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="loginView" class="login-screen">
+      <div class="login-card">
+        <div class="brand brand-login"><span class="brand-mark">I</span><span>IKARO</span></div>
+        <p class="eyebrow">GESTIÓN DE LOCALES</p>
+        <h1>Bienvenido</h1>
+        <p class="muted">Inicia sesión para continuar con tu local.</p>
+        <form id="loginForm" class="form-stack">
+          <label for="role">Tipo de acceso</label>
+          <select id="role" name="role">
+            <option value="admin">Administrador</option>
+            <option value="seller">Vendedor</option>
+            <option value="client">Cliente</option>
+          </select>
+          <label for="username">Usuario o correo</label>
+          <input id="username" name="username" autocomplete="username" placeholder="Tu usuario" required>
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+          <p id="loginMessage" class="form-message" aria-live="polite"></p>
+          <button class="button button-dark button-full" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="login-foot">Panel de administración · IKARO</p>
+      </div>
+      <div class="login-art" aria-hidden="true"><span class="art-word">IKARO</span><span class="art-caption">ESTILO QUE<br>SE SIENTE.</span></div>
+    </section>
+
+    <section id="storeView" class="store-screen hidden">
+      <header class="simple-header"><div class="brand"><span class="brand-mark">I</span><span>IKARO</span></div><button class="text-button" data-action="logout">Cerrar sesión</button></header>
+      <div class="store-content"><p class="eyebrow">ADMINISTRACIÓN</p><h1>Elegí tu local</h1><p class="muted">Seleccioná dónde vas a trabajar hoy.</p>
+        <div class="store-options">
+          <button class="store-card" data-store="1"><span class="store-number">LOCAL 01</span><strong>IKARO 1</strong><span>Saavedra 716</span><span class="store-arrow">↗</span></button>
+          <button class="store-card" data-store="2"><span class="store-number">LOCAL 02</span><strong>IKARO 2</strong><span>Saavedra 698</span><span class="store-arrow">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <aside class="sidebar">
+        <a class="brand side-brand" href="#inicio" aria-label="IKARO inicio"><span class="brand-mark">I</span><span>IKARO</span></a>
+        <div class="side-store"><span class="status-dot"></span><span id="sideStoreName">LOCAL IKARO 1</span><button class="switch-store" data-action="switch-store" title="Cambiar local" aria-label="Cambiar local">⌄</button><small id="sideStoreAddress">Saavedra 716</small></div>
+        <p class="nav-label">MENÚ PRINCIPAL</p>
+        <nav class="navigation" aria-label="Menú principal">
+          <button class="nav-item active" data-section="inicio"><span>◫</span> Resumen</button>
+          <button class="nav-item" data-section="caja"><span>▣</span> Caja</button>
+          <button class="nav-item" data-section="ventas"><span>↗</span> Ventas</button>
+          <button class="nav-item" data-section="stock"><span>▤</span> Stock</button>
+          <button class="nav-item" data-section="reportes"><span>▥</span> Reportes</button>
+        </nav>
+        <div class="side-bottom"><div class="admin-avatar">A</div><div><strong>Administrador</strong><small>Panel de control</small></div><button class="logout-icon" data-action="logout" title="Cerrar sesión" aria-label="Cerrar sesión">↗</button></div>
+      </aside>
+      <div class="main-area">
+        <header class="topbar"><div class="crumb"><span>IKARO</span><span>/</span><strong id="crumbSection">Resumen</strong></div><div class="top-right"><span class="today-label" id="todayLabel"></span><button class="mobile-store" data-action="switch-store">Cambiar local</button><div class="top-avatar">A</div></div></header>
+        <main class="content">
+          <section id="section-inicio" class="page-section">
+            <div class="page-heading"><div><p class="eyebrow">VISTA GENERAL</p><h1>Buen día 👋</h1><p class="muted">Acá tenés el resumen de tu local.</p></div><button class="button button-dark" data-open="saleModal">＋ Nueva venta</button></div>
+            <div class="metric-grid">
+              <article class="metric-card"><div class="metric-top"><span>Ventas de hoy</span><span class="metric-icon">↗</span></div><strong id="todaySalesValue">$ 0</strong><small id="todaySalesCount">0 operaciones registradas</small></article>
+              <article class="metric-card"><div class="metric-top"><span>Productos en stock</span><span class="metric-icon">▤</span></div><strong id="stockCount">0</strong><small>Unidades disponibles</small></article>
+              <article class="metric-card"><div class="metric-top"><span>Estado de caja</span><span class="metric-icon">▣</span></div><strong id="cashStatus">Cerrada</strong><small id="cashDetail">Abrí la caja para comenzar</small></article>
+            </div>
+            <div class="section-heading"><div><h2>Accesos rápidos</h2><p class="muted">Las tareas principales de tu local.</p></div></div>
+            <div class="quick-grid">
+              <button class="quick-card" data-open="saleModal"><span class="quick-icon dark-icon">↗</span><strong>Registrar venta</strong><small>Cobrá una compra</small><span class="quick-arrow">→</span></button>
+              <button class="quick-card" data-section="stock"><span class="quick-icon sand-icon">▤</span><strong>Administrar stock</strong><small>Gestioná tus productos</small><span class="quick-arrow">→</span></button>
+              <button class="quick-card" data-section="caja"><span class="quick-icon green-icon">▣</span><strong>Abrir o cerrar caja</strong><small>Controlá tu jornada</small><span class="quick-arrow">→</span></button>
+            </div>
+            <div class="section-heading recent-heading"><div><h2>Últimas ventas</h2><p class="muted">Movimientos recientes de este local.</p></div><button class="text-button" data-section="reportes">Ver reportes →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>VENTA</th><th>HORA</th><th>PRODUCTOS</th><th>MEDIO DE PAGO</th><th class="align-right">TOTAL</th><th>ESTADO</th><th></th></tr></thead><tbody id="recentSales"></tbody></table><div id="noRecentSales" class="empty-state hidden">Todavía no hay ventas registradas en este local.</div></div>
+          </section>
+          <section id="section-caja" class="page-section hidden"><div class="page-heading"><div><p class="eyebrow">OPERACIÓN DIARIA</p><h1>Caja</h1><p class="muted">Registrá la apertura y el cierre de caja.</p></div></div><div class="cash-panel"><div class="cash-panel-icon">▣</div><div><span class="status-pill" id="cashPill">CERRADA</span><h2 id="cashTitle">La caja está cerrada</h2><p class="muted" id="cashText">Ingresá el monto inicial para comenzar a registrar la jornada.</p><div class="cash-input-row"><label id="cashAmountLabel" for="cashAmount">Monto inicial en efectivo</label><div class="money-input"><span>$</span><input id="cashAmount" type="number" min="0" step="0.01" value="0"></div><button id="cashToggle" class="button button-dark">Abrir caja</button></div></div></div><div id="cashSummary" class="cash-summary hidden"></div></section>
+          <section id="section-ventas" class="page-section hidden"><div class="page-heading"><div><p class="eyebrow">MOVIMIENTOS</p><h1>Ventas</h1><p class="muted">Consultá, corregí o anulá las ventas del local.</p></div><button class="button button-dark" data-open="saleModal">＋ Nueva venta</button></div><div class="filter-bar"><input id="salesSearch" type="search" placeholder="Buscar por número…" aria-label="Buscar venta"><select id="salesFilter"><option value="all">Todos los estados</option><option value="Completada">Completadas</option><option value="Anulada">Anuladas</option></select></div><div class="table-wrap"><table><thead><tr><th>VENTA</th><th>FECHA Y HORA</th><th>PRODUCTOS</th><th>MEDIO DE PAGO</th><th class="align-right">TOTAL</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="salesTable"></tbody></table><div id="noSales" class="empty-state hidden">No hay ventas para mostrar.</div></div></section>
+          <section id="section-stock" class="page-section hidden"><div class="page-heading"><div><p class="eyebrow">INVENTARIO</p><h1>Stock</h1><p class="muted">Mantené al día los productos de este local.</p></div><button class="button button-dark" data-open="productModal">＋ Agregar producto</button></div><div class="stock-summary"><span>UNIDADES EN INVENTARIO</span><strong id="stockTotal">0</strong></div><div class="filter-bar"><input id="stockSearch" type="search" placeholder="Buscar producto…" aria-label="Buscar producto"><select id="stockFilter"><option value="all">Todos los productos</option><option value="low">Stock bajo (5 o menos)</option></select></div><div class="table-wrap"><table><thead><tr><th>PRODUCTO</th><th>CATEGORÍA</th><th>PRECIO</th><th>UNIDADES</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="stockTable"></tbody></table><div id="noStock" class="empty-state hidden">No hay productos para mostrar.</div></div></section>
+          <section id="section-reportes" class="page-section hidden"><div class="page-heading"><div><p class="eyebrow">ANÁLISIS DEL LOCAL</p><h1>Reportes</h1><p class="muted">Revisá el movimiento de ventas y productos.</p></div><label class="period-control">PERÍODO<select id="reportPeriod"><option value="day">Hoy</option><option value="week">Últimos 7 días</option><option value="month" selected>Este mes</option><option value="year">Este año</option></select></label></div><div class="report-metrics"><article class="metric-card"><span>Ventas del período</span><strong id="reportTotal">$ 0</strong><small id="reportCount">0 ventas completadas</small></article><article class="metric-card"><span>Ticket promedio</span><strong id="reportAverage">$ 0</strong><small>Por venta completada</small></article><article class="metric-card"><span>Producto más vendido</span><strong class="product-metric" id="reportTopProduct">—</strong><small id="reportTopQty">Sin ventas en el período</small></article></div><div class="report-grid"><article class="report-card"><div class="section-heading"><div><h2>Ventas por medio de pago</h2><p class="muted">Distribución del período seleccionado.</p></div></div><div id="paymentReport" class="payment-report"></div></article><article class="report-card"><div class="section-heading"><div><h2>Resumen del período</h2><p class="muted">Actividad de este local.</p></div></div><div class="period-summary"><div><span>Ventas completadas</span><strong id="periodSales">0</strong></div><div><span>Ventas anuladas</span><strong id="periodVoids">0</strong></div><div><span>Unidades vendidas</span><strong id="periodUnits">0</strong></div><div><span>Productos en stock</span><strong id="periodStock">0</strong></div></div></article></div></section>
+        </main>
+      </div>
+    </section>
+  </main>
+
+  <div id="saleModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="saleModalTitle"><div class="modal-backdrop" data-close></div><div class="modal-card modal-wide"><div class="modal-heading"><div><p class="eyebrow">PUNTO DE VENTA</p><h2 id="saleModalTitle">Nueva venta</h2></div><button class="close-button" data-close aria-label="Cerrar">×</button></div><form id="saleForm"><input type="hidden" id="saleId"><div class="sale-layout"><div><label for="saleProduct">Agregar producto</label><div class="inline-add"><select id="saleProduct"><option value="">Seleccionar producto</option></select><input id="saleQty" type="number" min="1" value="1" aria-label="Cantidad"><button id="addSaleProduct" class="button button-outline" type="button">Agregar</button></div><div id="cartItems" class="cart-items"></div><div id="cartEmpty" class="cart-empty">Agregá productos para armar la venta.</div></div><div class="sale-summary"><span class="eyebrow">RESUMEN</span><div class="summary-total"><span>Total</span><strong id="saleTotal">$ 0</strong></div><label for="paymentMethod">Medio de pago</label><select id="paymentMethod"><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option><option value="Tarjeta de débito">Tarjeta de débito</option><option value="Tarjeta de crédito">Tarjeta de crédito</option></select><div id="cashChangeFields"><label for="cashReceived">Efectivo recibido</label><div class="money-input"><span>$</span><input id="cashReceived" type="number" min="0" step="0.01" placeholder="0"></div><div class="change-line"><span>Vuelto</span><strong id="changeAmount">$ 0</strong></div></div></div></div><p id="saleMessage" class="form-message" aria-live="polite"></p><div class="modal-actions"><button type="button" class="button button-light" data-close>Cancelar</button><button type="submit" class="button button-dark">Guardar venta</button></div></form></div></div>
+  <div id="productModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="productModalTitle"><div class="modal-backdrop" data-close></div><div class="modal-card"><div class="modal-heading"><div><p class="eyebrow">INVENTARIO</p><h2 id="productModalTitle">Agregar producto</h2></div><button class="close-button" data-close aria-label="Cerrar">×</button></div><form id="productForm"><input type="hidden" id="productId"><label for="productName">Nombre del producto</label><input id="productName" required maxlength="70" placeholder="Ej. Camisa Oxford"><label for="productCategory">Categoría</label><input id="productCategory" required maxlength="40" placeholder="Ej. Camisas"><div class="two-fields"><div><label for="productPrice">Precio</label><div class="money-input"><span>$</span><input id="productPrice" type="number" min="0" step="0.01" required></div></div><div><label for="productQty">Unidades</label><input id="productQty" type="number" min="0" step="1" required></div></div><p id="productMessage" class="form-message" aria-live="polite"></p><div class="modal-actions"><button type="button" class="button button-light" data-close>Cancelar</button><button type="submit" class="button button-dark">Guardar producto</button></div></form></div></div>
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="modal-backdrop" data-close></div><div class="modal-card confirm-card"><div class="modal-heading"><div><p class="eyebrow">CONFIRMAR ACCIÓN</p><h2 id="confirmTitle">¿Querés continuar?</h2></div><button class="close-button" data-close aria-label="Cerrar">×</button></div><p id="confirmText" class="muted"></p><div class="modal-actions"><button class="button button-light" data-close>Volver</button><button id="confirmAction" class="button button-danger">Confirmar</button></div></div></div>
+</body>
+</html>
